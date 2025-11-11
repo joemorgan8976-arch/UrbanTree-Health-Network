@@ -104,7 +104,7 @@
   (let
     (
       (current-data (default-to 
-        { occurrence-count: u0, first-detected: block-height, last-detected: block-height }
+        { occurrence-count: u0, first-detected: stacks-block-height, last-detected: stacks-block-height }
         (map-get? disease-tracking { disease-type: disease-type })
       ))
     )
@@ -113,7 +113,7 @@
       {
         occurrence-count: (+ (get occurrence-count current-data) u1),
         first-detected: (get first-detected current-data),
-        last-detected: block-height
+        last-detected: stacks-block-height
       }
     )
   )
@@ -150,7 +150,7 @@
         disease-detected: disease-detected,
         disease-type: disease-type,
         stress-indicators: stress-indicators,
-        timestamp: block-height,
+        timestamp: stacks-block-height,
         verified: is-verified,
         image-hash: image-hash,
         notes: notes
@@ -169,7 +169,7 @@
     
     (map-set latest-tree-assessment
       { tree-id: tree-id }
-      { assessment-id: new-assessment-id, health-score: health-score, timestamp: block-height }
+      { assessment-id: new-assessment-id, health-score: health-score, timestamp: stacks-block-height }
     )
     
     (if disease-detected

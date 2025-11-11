@@ -121,7 +121,7 @@
         canopy-diameter: canopy-diameter,
         height: height,
         planting-date: planting-date,
-        last-inspection: block-height,
+        last-inspection: stacks-block-height,
         health-status: "healthy",
         jurisdiction: jurisdiction,
         owner: tx-sender,
@@ -151,7 +151,7 @@
     
     (map-set trees
       { tree-id: tree-id }
-      (merge tree-data { health-status: health-status, last-inspection: block-height })
+      (merge tree-data { health-status: health-status, last-inspection: stacks-block-height })
     )
     (ok true)
   )
@@ -169,7 +169,7 @@
     
     (map-set trees
       { tree-id: tree-id }
-      (merge tree-data { canopy-diameter: new-diameter, last-inspection: block-height })
+      (merge tree-data { canopy-diameter: new-diameter, last-inspection: stacks-block-height })
     )
     
     (if (> new-diameter old-diameter)
@@ -199,7 +199,7 @@
       {
         maintenance-type: maintenance-type,
         performed-by: tx-sender,
-        date: block-height,
+        date: stacks-block-height,
         notes: notes,
         cost: cost
       }
